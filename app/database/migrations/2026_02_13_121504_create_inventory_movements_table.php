@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('character_item', function (Blueprint $table) {
+        Schema::create('inventory_movements', function (Blueprint $table) {
             $table->id();
             $table->foreignId('character_id') ->references('id')->on('characters') ->onDelete('cascade');
             $table->foreignId('item_id') ->references('id')->on('items') ->onDelete('cascade');
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('character_item');
+        Schema::dropIfExists('inventory_movements');
     }
 };
