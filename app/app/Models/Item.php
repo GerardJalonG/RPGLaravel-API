@@ -20,8 +20,8 @@ class Item extends Model
         return $query->whereNotNull('slot');
     }
 
-    public function characters()
+    public function inventoryMovements()
     {
-        return $this->belongsToMany(Character::class);
+        return $this->hasMany(InventoryMovement::class);
     }
 }

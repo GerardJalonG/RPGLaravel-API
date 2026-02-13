@@ -24,8 +24,8 @@ class Character extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function items()
+    public function inventoryMovements()
     {
-        return $this->belongsToMany(Item::class);
+        return $this->hasMany(InventoryMovement::class);
     }
 }
