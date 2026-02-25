@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             CharacterSeeder::class,
             ItemSeeder::class,
             InventoryMovementSeeder::class,
+            MongoLogsSeeder::class,
         ]);
     }
 }
