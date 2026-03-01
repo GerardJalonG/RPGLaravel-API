@@ -2,6 +2,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\CharacterController;
+use App\Http\Controllers\Api\AuthController;
 
 Route::get('/health', function () {
     return response()->json([
@@ -21,4 +22,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/characters/{character}', [CharacterController::class, 'update']);
     Route::patch('/characters/{character}', [CharacterController::class, 'update']);
     Route::delete('/characters/{character}', [CharacterController::class, 'destroy']);
+});
+
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/me', fn (Request $r) => $r->user());
+
+    Route::get('/characters', [CharacterController::class, 'index']);
+    Route::post('/characters', [CharacterController::class, 'store']);
 });
