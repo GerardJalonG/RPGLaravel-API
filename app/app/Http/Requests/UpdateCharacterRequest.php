@@ -11,7 +11,8 @@ class UpdateCharacterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        $character = $this->route('character');
+        return $this->user() && $this->user()->can('update', $character);
     }
 
     /**
@@ -24,6 +25,7 @@ class UpdateCharacterRequest extends FormRequest
         return [
             'name' => 'sometimes|required|string|max:255',
             'level' => 'sometimes|required|integer|min:1',
+            'user_id' => ['prohibited'],
         ];
     }
 
@@ -36,6 +38,7 @@ class UpdateCharacterRequest extends FormRequest
             'level.required' => 'El campo nivel es obligatorio.',
             'level.integer' => 'El nivel debe ser un número entero.',
             'level.min' => 'El nivel debe ser como mínimo 1.',
+            'user_id.prohibited' => 'You may not set user_id manually.',
         ];
     }
 }

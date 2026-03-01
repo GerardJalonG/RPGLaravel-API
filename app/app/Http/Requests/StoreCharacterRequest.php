@@ -11,7 +11,7 @@ class StoreCharacterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user() !== null;
     }
 
     /**
@@ -22,8 +22,9 @@ class StoreCharacterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'level' => 'required|integer|min:1',
+            'name' => ['required', 'string', 'max:255'],
+            'level' => ['required', 'integer', 'min:1', 'max:100'],
+            'user_id' => ['prohibited'],
         ];
     }
 

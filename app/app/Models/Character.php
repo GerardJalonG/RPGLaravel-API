@@ -13,6 +13,7 @@ class Character extends Model
     protected $fillable = [
         'name',
         'level',
+        'user_id',
     ];
 
     public function scopeMine($query)

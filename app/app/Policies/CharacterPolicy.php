@@ -4,39 +4,24 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\Character;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
 class CharacterPolicy
 {
-    /**
-     * Create a new policy instance.
-     */
-    public function __construct()
+    use HandlesAuthorization;
+
+    public function view(User $user, Character $character)
     {
-        //
+        return $user->id === $character->user_id;
     }
 
-    public function viewAny(User $user): bool
+    public function update(User $user, Character $character)
     {
-        return true;
+        return $user->id === $character->user_id;
     }
 
-    public function view(User $user, Character $character): bool
+    public function delete(User $user, Character $character)
     {
-        return $user->isAdmin() || $character->user_id === $user->id;
-    }
-
-    public function create(User $user): bool
-    {
-        return true;
-    }
-
-    public function update(User $user, Character $character): bool
-    {
-        return $user->isAdmin() || $character->user_id === $user->id;
-    }
-
-    public function delete(User $user, Character $character): bool
-    {
-        return $user->isAdmin() || $character->user_id === $user->id;
+        return $user->id === $character->user_id;
     }
 }
