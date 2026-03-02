@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreInventoryMovementRequest;
+use App\Models\Character;
+use App\Models\InventoryMovement;
+use App\Models\MongoLog;
+
+class InventoryMovementController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth:sanctum');
+    }
+
+    public function store(StoreInventoryMovementRequest $request)
+    {
+        $data = $request->validated();
+
+        $character = Character::findOrFail($data['character_id']);
+        $this->authorize('update', $character);
+
+        $movement = InventoryMovement::create([
+            'character_id' => $data['character_id'],
+            'item_id' => $data['item_id'],
+            'type' => $data['type'],
+            'executed_at' => now(),
+        ]);
+
+        MongoLog::create([
+            'action' => 'inventory_movement_created',
+            'user_id' => $request->user()->id,
+            'metadata' => [
+                'characterId' => $movement->character_id,
+                'itemId' => $movement->item_id,
+                'type' => $movement->type,
+            ],
+            'created_at' => now(),
+        ]);
+
+        return response()->json($movement, 201);
+    }
+}

@@ -13,6 +13,11 @@ class InventoryMovement extends Model
         'character_id',
         'item_id',
         'type',
+        'executed_at',
+    ];
+
+    protected $casts = [
+        'executed_at' => 'datetime',
     ];
 
     public function character()
