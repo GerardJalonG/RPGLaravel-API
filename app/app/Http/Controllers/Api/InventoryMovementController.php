@@ -73,4 +73,28 @@ class InventoryMovementController extends Controller
 
         return response()->json($equipped);
     }
+
+    public function inventory(Character $character)
+    {
+        $this->authorize('view', $character);
+
+        $movements = $character->inventoryMovements()
+            ->orderBy('executed_at')->get();
+
+        $items = $movements->pluck('item')->unique('id')->filter()
+            ->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name,
+                    'type' => $item->type,
+                    'slot' => $item->slot,
+                    'power' => $item->power,
+                ];
+            });
+
+        return response()->json([
+            'character_id' => $character->id,
+            'items' => $items,
+        ]);
+    }
 }
