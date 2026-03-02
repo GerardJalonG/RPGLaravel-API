@@ -13,6 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         \App\Models\Character::class => \App\Policies\CharacterPolicy::class,
+        \App\Models\Item::class => \App\Policies\ItemPolicy::class,
     ];
 
     /**

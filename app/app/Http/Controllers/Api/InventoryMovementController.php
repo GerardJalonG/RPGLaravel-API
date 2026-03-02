@@ -42,4 +42,35 @@ class InventoryMovementController extends Controller
 
         return response()->json($movement, 201);
     }
+
+    public function equipment(Character $character)
+    {
+        $this->authorize('view', $character);
+
+        $equipped = [
+            'head' => null, 'body' => null, 'weapon' => null,
+        ];
+
+        $movements = $character->inventoryMovements()->with('item')
+            ->orderBy('executed_at')->get();
+
+        foreach ($movements as $movement) {
+            $item = $movement->item;
+
+            if (!$item || !$item->slot) {
+                continue;
+            }
+
+            $slot = $item->slot;
+
+            if ($movement->type === 'EQUIP') {
+                $equipped[$slot] = $item->id;
+            }
+            if ($movement->type === 'UNEQUIP') {
+                $equipped[$slot] = null;
+            }
+        }
+
+        return response()->json($equipped);
+    }
 }

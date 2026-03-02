@@ -10,6 +10,13 @@ class CharacterPolicy
 {
     use HandlesAuthorization;
 
+    public function before(User $user, string $ability)
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+    }
+
     public function view(User $user, Character $character)
     {
         return $user->id === $character->user_id;

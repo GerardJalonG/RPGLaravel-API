@@ -33,16 +33,16 @@ class StoreItemRequest extends FormRequest
     {
         return [
             'name.required' => 'El nombre es obligatorio.',
-            'name.string'   => 'El nombre debe ser texto.',
-            'name.max'      => 'El nombre no puede tener más de 255 caracteres.',
+            'name.string' => 'El nombre debe ser texto.',
+            'name.max' => 'El nombre no puede tener más de 255 caracteres.',
             'type.required' => 'El tipo es obligatorio.',
-            'type.string'   => 'El tipo debe ser texto.',
-            'type.in'       => 'El tipo debe ser: weapon, armor o consumable.',
-            'slot.string'   => 'La ranura debe ser texto.',
-            'slot.in'       => 'La ranura debe ser: head, body o weapon.',
+            'type.string' => 'El tipo debe ser texto.',
+            'type.in' => 'El tipo debe ser: weapon, armor o consumable.',
+            'slot.string' => 'La ranura debe ser texto.',
+            'slot.in' => 'La ranura debe ser: head, body o weapon.',
             'power.required' => 'El poder es obligatorio.',
-            'power.integer'  => 'El poder debe ser un número entero.',
-            'power.min'      => 'El poder debe ser al menos 1.',
+            'power.integer' => 'El poder debe ser un número entero.',
+            'power.min' => 'El poder debe ser al menos 1.',
         ];
     }
 }
