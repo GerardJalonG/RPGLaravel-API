@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateCharacterRequest;
 use App\Models\Character;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Models\MongoLog;
 
 class CharacterController extends Controller
 {
@@ -33,6 +34,16 @@ class CharacterController extends Controller
         $data = $request->validated();
         $data['user_id'] = $request->user()->id;
         $character = Character::create($data);
+
+        MongoLog::create([
+            'action' => 'character_created',
+            'user_id' => $request->user()->id,
+            'metadata' => [
+                'character_id' => $character->id,
+                'name' => $character->name,
+            ],
+            'created_at' => now(),
+        ]);
         return response()->json($character, 201);
     }
 

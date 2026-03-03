@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
+use App\Models\MongoLog;
 
 class ItemController extends Controller
 {
@@ -24,8 +25,17 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request)
     {
         $this->authorize('create', Item::class);
-
         $item = Item::create($request->validated());
+
+        MongoLog::create([
+            'action' => 'item_created',
+            'user_id' => $request->user()->id,
+            'metadata' => [
+                'item_id' => $item->id,
+                'name' => $item->name,
+            ],
+            'created_at' => now(),
+        ]);
 
         return response()->json($item, 201);
     }
