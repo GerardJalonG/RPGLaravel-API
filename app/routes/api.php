@@ -1,9 +1,11 @@
 <?php
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ItemController;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Api\InventoryMovementController;
 
 Route::get('/health', function () {

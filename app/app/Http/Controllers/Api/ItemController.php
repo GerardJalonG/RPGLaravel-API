@@ -14,9 +14,19 @@ class ItemController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Item::all());
+        $query = Item::query();
+
+        if ($request->filled('type')) {
+            $query->byType($request->query('type'));
+        }
+
+        if ($request->boolean('equippable')) {
+            $query->equippable();
+        }
+
+        return response()->json($query->get());
     }
 
     /**
