@@ -53,3 +53,11 @@ Este proyecto forma parte de una práctica académica para aprender:
 - Autenticación y seguridad básica
 - Organización de proyectos backend
 - Uso de control de versiones con Git y GitHub
+
+
+---
+
+## Autores
+
+- Dean Martin:
+- Gerard Jalón:
