@@ -59,5 +59,5 @@ Este proyecto forma parte de una práctica académica para aprender:
 
 ## Autores
 
-- Dean Martin:
-- Gerard Jalón:
+- Dean Martin: Migrations, Seeders & Factories, Roles & Policies, Equipment, Inventory Movement
+- Gerard Jalón: Characters (CRUD), Auth, Bonus, Mongo, Logs, Inventory (Endpoint)
