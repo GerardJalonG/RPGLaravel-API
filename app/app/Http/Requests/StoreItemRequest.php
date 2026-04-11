@@ -26,6 +26,7 @@ class StoreItemRequest extends FormRequest
             'type' => 'required|string|in:weapon,armor,consumable',
             'slot' => 'nullable|string|in:head,body,weapon',
             'power' => 'required|integer|min:1',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 
@@ -43,6 +44,9 @@ class StoreItemRequest extends FormRequest
             'power.required' => 'El poder es obligatorio.',
             'power.integer' => 'El poder debe ser un número entero.',
             'power.min' => 'El poder debe ser al menos 1.',
+            'image.image' => 'El archivo debe ser una imagen válida.',
+            'image.mimes' => 'La imagen debe ser de tipo: jpg, jpeg, png o webp.',
+            'image.max' => 'La imagen no puede superar los 2 MB.',
         ];
     }
 }

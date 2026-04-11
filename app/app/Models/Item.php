@@ -10,7 +10,7 @@ class Item extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'type', 'slot', 'power',
+        'name', 'type', 'slot', 'power', 'image'
     ];
 
     public function scopeByType($query, string $type)
