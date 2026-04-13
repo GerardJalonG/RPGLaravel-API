@@ -8,8 +8,11 @@
 </head>
 <body>
 
-    @auth
+     @auth
         <nav>
+            <a href="{{ route('characters.index') }}">Characters</a>
+            <a href="{{ route('items.index') }}">Items</a>
+
             <form method="POST" action="{{ route('logout') }}" class="inline">
                 @csrf
                 <button type="submit" class="button">Log Out</button>
