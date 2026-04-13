@@ -1,11 +1,39 @@
-@import 'tailwindcss';
+/*Metemos el css en este archivo para que no sea ni inline ni con tailwind*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+nav {
+    margin-bottom: 1.5rem;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+form div {
+    margin-bottom: 1rem;
+}
+
+.success {
+    background-color: #d1fae5;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+
+.error {
+    background-color: #fee2e2;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+
+.inline {
+    display: inline;
+}
+
+.button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.input {
+    padding: 6px;
+    width: 250px;
 }

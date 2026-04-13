@@ -1,0 +1,39 @@
+/*Metemos el css en este archivo para que no sea ni inline ni con tailwind*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+}
+
+nav {
+    margin-bottom: 1.5rem;
+}
+
+form div {
+    margin-bottom: 1rem;
+}
+
+.success {
+    background-color: #d1fae5;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+
+.error {
+    background-color: #fee2e2;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+
+.inline {
+    display: inline;
+}
+
+.button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.input {
+    padding: 6px;
+    width: 250px;
+}
