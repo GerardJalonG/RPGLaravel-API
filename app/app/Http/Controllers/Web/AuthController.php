@@ -24,7 +24,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/')->with('success', 'Sesión iniciada correctamente.');
+        return redirect()->route('characters.index')->with('success', 'Signed in successfully.');
     }
 
     public function logout(Request $request)
