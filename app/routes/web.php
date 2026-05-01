@@ -14,7 +14,6 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 });
 
-
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/characters', [CharacterController::class, 'index'])->name('characters.index');
@@ -24,7 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/characters/{character}/edit', [CharacterController::class, 'edit'])->name('characters.edit');
     Route::put('/characters/{character}', [CharacterController::class, 'update'])->name('characters.update');
     Route::delete('/characters/{character}', [CharacterController::class, 'destroy'])->name('characters.destroy');
-
     Route::get('/items', [ItemController::class, 'index'])->name('items.index');
     Route::get('/items/create', [ItemController::class, 'create'])->name('items.create');
     Route::post('/items', [ItemController::class, 'store'])->name('items.store');

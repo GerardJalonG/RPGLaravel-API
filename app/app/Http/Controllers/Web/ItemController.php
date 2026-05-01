@@ -28,9 +28,13 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request)
     {
         $this->authorize('create', Item::class);
+        $data = $request->validated();
 
-        Item::create($request->validated());
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('items', 'public');
+        }
 
+        Item::create($data);
         return redirect()->route('items.index')->with('success', 'Item created successfully.');
     }
 
@@ -46,9 +50,13 @@ class ItemController extends Controller
     public function update(UpdateItemRequest $request, Item $item)
     {
         $this->authorize('update', $item);
+        $data = $request->validated();
 
-        $item->update($request->validated());
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('items', 'public');
+        }
 
+        $item->update($data);
         return redirect()->route('items.index')->with('success', 'Item updated successfully.');
     }
 

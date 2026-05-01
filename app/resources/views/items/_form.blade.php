@@ -41,5 +41,26 @@
 </div>
 
 <div>
+    <label for="image">Image</label>
+    <input
+        id="image"
+        type="file"
+        name="image"
+        accept="image/jpeg,image/png,image/webp"
+    >
+</div>
+
+@if(isset($item) && $item->image)
+    <div>
+        <p>Current image:</p>
+        <img
+            src="{{ asset('storage/' . $item->image) }}"
+            alt="{{ $item->name }}"
+            width="120"
+        >
+    </div>
+@endif
+
+<div>
     <button type="submit" class="button">Save</button>
 </div>

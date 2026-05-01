@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ItemObserver
 {
+    //saving saved creating updateing a la vegada
     public function creating(Item $item): void
     {
         if (empty($item->power)) {

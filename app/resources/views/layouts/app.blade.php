@@ -8,7 +8,7 @@
 </head>
 <body>
 
-     @auth
+    @auth
         <nav>
             <a href="{{ route('characters.index') }}">Characters</a>
             <a href="{{ route('items.index') }}">Items</a>
